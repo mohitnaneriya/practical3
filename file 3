@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Dashboard with CSS Grid Layout and Theme Switching</title>
+<style>
+  /* Base CSS Variables for light theme */
+  :root {
+    --bg-color: #f5f7fa;
+    --text-color: #222;
+    --header-bg: #4a90e2;
+    --sidebar-bg: #2c3e50;
+    --main-bg: #fff;
+    --footer-bg: #4a90e2;
+    --link-color: #ecf0f1;
+    --link-hover: #1abc9c;
+    --toggle-bg: #fff;
+  }
+
+  /* Dark theme overrides */
+  body.dark {
+    --bg-color: #121212;
+    --text-color: #eee;
+    --header-bg: #1e1e1e;
+    --sidebar-bg: #222;
+    --main-bg: #1c1c1c;
+    --footer-bg: #1e1e1e;
+    --link-color: #bbb;
+    --link-hover: #1abc9c;
+    --toggle-bg: #444;
+  }
+
+  /* Reset and base styles */
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: grid;
+    grid-template-rows: 60px 1fr 40px;
+    grid-template-columns: 250px 1fr;
+    grid-template-areas:
+      "header header"
+      "sidebar main"
+      "footer footer";
+    height: 100vh;
+  }
+
+  header {
+    grid-area: header;
+    background-color: var(--header-bg);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    font-weight: 700;
+    font-size: 1.5rem;
+    user-select: none;
+  }
+
+  /* Theme switch styling */
+  .theme-switch {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .theme-switch input[type="checkbox"] {
+    height: 0;
+    width: 0;
+    visibility: hidden;
+  }
+
+  .slider {
+    width: 50px;
+    height: 24px;
+    background: var(--toggle-bg);
+    border-radius: 34px;
+    position: relative;
+    transition: background-color 0.3s;
+  }
+
+  .slider::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: var(--header-bg);
+    border-radius: 50%;
+    transition: 0.3s;
+  }
+
+  input:checked + .slider {
+    background: var(--toggle-bg);
+  }
+
+  input:checked + .slider::before {
+    transform: translateX(26px);
+    background: #1abc9c;
+  }
+
+  sidebar {
+    grid-area: sidebar;
+    background-color: var(--sidebar-bg);
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  nav a {
+    color: var(--link-color);
+    text-decoration: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  nav a:hover {
+    background-color: var(--link-hover);
+    color: #fff;
+  }
+
+  main {
+    grid-area: main;
+    background-color: var(--main-bg);
+    padding: 2rem;
+    overflow-y: auto;
+    box-shadow: inset 0 0 10px rgb(0 0 0 / 0.05);
+  }
+
+  footer {
+    grid-area: footer;
+    background-color: var(--footer-bg);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 700px) {
+    body {
+      grid-template-rows: 60px auto 40px auto;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "header"
+        "sidebar"
+        "main"
+        "footer";
+      height: auto;
+    }
+    sidebar {
+      flex-direction: row;
+      justify-content: space-around;
+      padding: 0.5rem 0;
+    }
+    nav a {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div>Admin Dashboard</div>
+    <label class="theme-switch" title="Toggle light/dark theme">
+      <input type="checkbox" id="theme-toggle" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <sidebar>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Users</a>
+      <a href="#">Settings</a>
+    </nav>
+  </sidebar>
+
+  <main>
+    <h2>Welcome to the Admin Dashboard</h2>
+    <p>This area will contain data visualizations, reports, or other important information.</p>
+  </main>
+
+  <footer>
+    &copy; 2025 Your Company. All rights reserved.
+  </footer>
+
+<script>
+  const toggle = document.getElementById('theme-toggle');
+  const body = document.body;
+
+  toggle.addEventListener('change', () => {
+    if (toggle.checked) {
+      body.classList.add('dark');
+    } else {
+      body.classList.remove('dark');
+    }
+  });
+
+  // Optional: Persist theme preference using localStorage
+  window.addEventListener('DOMContentLoaded', () => {
+    const theme = localStorage.getItem('theme');
+    if (theme === 'dark') {
+      body.classList.add('dark');
+      toggle.checked = true;
+    }
+  });
+
+  toggle.addEventListener('change', () => {
+    if (toggle.checked) {
+      body.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      body.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  });
+</script>
+</body>
+</html>
+
